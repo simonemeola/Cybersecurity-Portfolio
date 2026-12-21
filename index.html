@@ -191,25 +191,52 @@
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
 
-    .matrix-row {
+    .skill-list {
       display: grid;
-      grid-template-columns: 190px 1fr 56px;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .skill-row {
+      display: flex;
       align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .bar {
-      height: 10px;
-      border-radius: 999px;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
       background: var(--surface-2);
-      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
 
-    .bar > span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--success));
+    .skill-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .skill-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .skill-note {
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     footer {
@@ -259,7 +286,10 @@
     dialog::backdrop { background: rgba(2, 6, 23, 0.72); }
 
     @media (max-width: 640px) {
-      .matrix-row { grid-template-columns: 1fr; gap: 6px; }
+      .skill-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -361,8 +391,8 @@
       <div id="certsGrid" class="grid"></div>
     </section>
 
-    <section id="competenze">
-      <h2>Skill Matrix</h2>
+    <section id="competenze" aria-label="Skills">
+      <h2>Skills</h2>
       <div class="controls">
         <select id="skillFilter" aria-label="Filtra competenze">
           <option value="all">Tutti i domini</option>
@@ -411,13 +441,13 @@
     ];
 
     const skills = [
-      { name: "SIEM & Log Analysis", domain: "Blue Team", level: 82 },
-      { name: "Splunk & IAM / Windows", domain: "Blue Team", level: 76 },
-      { name: "Vulnerability & Remediation", domain: "Blue Team", level: 78 },
-      { name: "Networking & Packet Analysis", domain: "Infrastruttura", level: 75 },
-      { name: "Penetration Testing & Assessment", domain: "Offensive", level: 70 },
-      { name: "Python & Scripting", domain: "Sviluppo", level: 72 },
-      { name: "C Fundamentals", domain: "Sviluppo", level: 65 }
+      { name: "SIEM & Log Analysis", domain: "Blue Team", scope: "Lab / Corso" },
+      { name: "Splunk & IAM / Windows", domain: "Blue Team", scope: "Lab / Corso" },
+      { name: "Vulnerability & Remediation", domain: "Blue Team", scope: "Lab / Corso" },
+      { name: "Networking & Packet Analysis", domain: "Infrastruttura", scope: "Fondamenti / Lab" },
+      { name: "Penetration Testing & Assessment", domain: "Offensive", scope: "Fondamenti" },
+      { name: "Python & Scripting", domain: "Sviluppo", scope: "Script di supporto" },
+      { name: "C Fundamentals", domain: "Sviluppo", scope: "Basi teoriche" }
     ];
 
     const certsGrid = document.getElementById("certsGrid");
@@ -465,13 +495,20 @@
     function renderSkills() {
       const dom = skillFilter.value;
       const list = skills.filter((s) => dom === "all" || s.domain === dom);
-      skillMatrix.innerHTML = list.map((s) => `
-        <div class="matrix-row">
-          <div><strong>${s.name}</strong> <span class="muted" style="font-size:0.82rem;">(${s.domain})</span></div>
-          <div class="bar"><span style="width:${s.level}%"></span></div>
-          <div class="muted" style="text-align:right; font-size:0.88rem;">${s.level}%</div>
-        </div>
-      `).join("");
+      skillMatrix.innerHTML = list.length
+        ? `<div class="skill-list">${list.map((s) => `
+            <div class="skill-row">
+              <div class="skill-left">
+                <span class="skill-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong>${s.name}</strong>
+                  <span class="muted" style="font-size:0.82rem;"> · ${s.domain}</span>
+                </div>
+              </div>
+              <span class="skill-note">${s.scope}</span>
+            </div>
+          `).join("")}</div>`
+        : `<p class="muted" style="margin:0;">Nessuna competenza per questo dominio.</p>`;
     }
 
     searchInput.addEventListener("input", renderCerts);
