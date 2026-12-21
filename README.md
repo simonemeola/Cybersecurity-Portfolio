@@ -1,3 +1,6 @@
+> **Portfolio interattivo (HTML/JS):** https://simonemeola.github.io/Cybersecurity-Portfolio/
+
+
 # Cybersecurity Portfolio (Python)
 
 Raccolta di script e strumenti didattici in Python dedicati all'analisi dei log, al riconoscimento di rete e alla sicurezza informatica.
