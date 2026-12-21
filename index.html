@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simone Meola | Cybersecurity & SOC Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(17, 24, 39, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    h2 { margin: 36px 0 14px; font-size: 1.35rem; }
+    h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .muted { color: var(--muted); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    button:hover, .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061322;
+      border-color: transparent;
+    }
+
+    .contacts-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .contact-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .kpi-val { font-size: 1.6rem; font-weight: 700; color: var(--accent-2); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input[type="search"], select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      min-width: 220px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .grid.compact {
+      grid-template-columns: 1fr;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 56px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    dialog {
+      max-width: 540px;
+      width: calc(100% - 32px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    dialog::backdrop { background: rgba(2, 6, 23, 0.72); }
+
+    @media (max-width: 640px) {
+      .matrix-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Junior Cybersecurity / SOC Analyst</span>
+        <h1>Simone Meola</h1>
+        <p class="muted" style="margin: 0; max-width: 640px;">
+          Portfolio tecnico orientato a monitoraggio SOC, analisi log, vulnerability assessment,
+          remediation e automazione. Disponibile a <strong>Napoli, Ibrido e Full remoto</strong>.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/simone-meola/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/simonemeola/Cybersecurity-Portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button type="button" id="openBioBtn">Info biografiche</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="contatti" class="contacts-strip" aria-label="Contatti rapidi">
+      <div class="contact-card">
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">simone.meola@outlook.it</div>
+        </div>
+        <div>
+          <button type="button" data-copy="simone.meola@outlook.it">Copia email</button>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="contact-label">Telefono</div>
+          <div class="contact-value">+39 3935681274</div>
+        </div>
+        <div>
+          <button type="button" data-copy="3935681274">Copia numero</button>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">simonemeola/Cybersecurity-Portfolio</div>
+        </div>
+        <div>
+          <a class="btn" href="https://github.com/simonemeola/Cybersecurity-Portfolio" target="_blank" rel="noopener noreferrer">Apri GitHub</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">in/simone-meola</div>
+        </div>
+        <div>
+          <a class="btn" href="https://www.linkedin.com/in/simone-meola/" target="_blank" rel="noopener noreferrer">Apri LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Riepilogo">
+      <div class="card">
+        <div class="kpi-val">12</div>
+        <div class="muted">Certificazioni e moduli</div>
+      </div>
+      <div class="card">
+        <div class="kpi-val">3</div>
+        <div class="muted">Enti formativi (EPICODE, Cisco, Fastweb)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-val">Napoli / Remoto</div>
+        <div class="muted">Anche modalità Ibrida</div>
+      </div>
+    </section>
+
+    <section id="certificazioni">
+      <h2>Certificazioni e moduli (12)</h2>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Cerca certificazione, tool o tema..." />
+        <select id="providerFilter" aria-label="Filtra per ente">
+          <option value="all">Tutti gli enti</option>
+          <option value="EPICODE">EPICODE</option>
+          <option value="Cisco">Cisco</option>
+          <option value="Fastweb Digital Academy">Fastweb Digital Academy</option>
+        </select>
+        <select id="areaFilter" aria-label="Filtra per area">
+          <option value="all">Tutte le aree</option>
+          <option value="SOC & SIEM">SOC & SIEM</option>
+          <option value="Offensive & Assessment">Offensive & Assessment</option>
+          <option value="Networking & OS">Networking & OS</option>
+          <option value="Remediation & Risk">Remediation & Risk</option>
+          <option value="Coding & AI">Coding & AI</option>
+        </select>
+        <button type="button" id="toggleViewBtn">Vista compatta</button>
+      </div>
+      <div id="certsGrid" class="grid"></div>
+    </section>
+
+    <section id="competenze">
+      <h2>Skill Matrix</h2>
+      <div class="controls">
+        <select id="skillFilter" aria-label="Filtra competenze">
+          <option value="all">Tutti i domini</option>
+          <option value="Blue Team">Blue Team</option>
+          <option value="Offensive">Offensive</option>
+          <option value="Infrastruttura">Infrastruttura</option>
+          <option value="Sviluppo">Sviluppo</option>
+        </select>
+      </div>
+      <div id="skillMatrix" class="card"></div>
+    </section>
+
+    <footer>
+      <span>Simone Meola · Junior Cybersecurity / SOC Analyst</span>
+      <span>Napoli · Ibrido · Full remoto</span>
+    </footer>
+  </div>
+
+  <dialog id="bioDialog">
+    <h3 style="margin-top: 0;">Info biografiche</h3>
+    <p class="muted"><strong>Nome:</strong> Simone Meola</p>
+    <p class="muted"><strong>Data di nascita:</strong> 07/02/2000</p>
+    <p class="muted"><strong>Località:</strong> Napoli, Italia</p>
+    <p class="muted"><strong>Modalità:</strong> Napoli, Ibrido, Full remoto</p>
+    <div style="text-align: right; margin-top: 16px;">
+      <button type="button" id="closeBioBtn">Chiudi</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const certs = [
+      { title: "SIEM, Log Analysis, SOC & Malware Analysis", provider: "EPICODE", area: "SOC & SIEM", tags: ["SIEM", "Log Analysis", "SOC", "Malware Analysis"] },
+      { title: "Splunk, IAM & Windows", provider: "EPICODE", area: "SOC & SIEM", tags: ["Splunk", "IAM", "Windows Server"] },
+      { title: "Cybersecurity Basic", provider: "EPICODE", area: "Networking & OS", tags: ["Information Security", "Risk Management"] },
+      { title: "Networking & Ethical Hacking", provider: "EPICODE", area: "Networking & OS", tags: ["Networking", "Ethical Hacking", "Packet Analysis"] },
+      { title: "Assessment & Penetration Testing", provider: "EPICODE", area: "Offensive & Assessment", tags: ["Penetration Testing", "Vulnerability Assessment"] },
+      { title: "Metasploit, Keylogger & Backdoor", provider: "EPICODE", area: "Offensive & Assessment", tags: ["Incident Response", "Threat Intelligence"] },
+      { title: "Remediation & Mitigation", provider: "EPICODE", area: "Remediation & Risk", tags: ["Vulnerability Management", "Patch Management", "Hardening"] },
+      { title: "C / Python Programming", provider: "EPICODE", area: "Coding & AI", tags: ["C", "Python", "Scripting"] },
+      { title: "Python & Ethical Hacking", provider: "EPICODE", area: "Coding & AI", tags: ["Python", "Automation", "Security"] },
+      { title: "Exploit / Hacking / Networking / WebApps", provider: "EPICODE", area: "Offensive & Assessment", tags: ["Exploit", "Hacking", "Networking", "WebApps"] },
+      { title: "Introduction to Cybersecurity", provider: "Cisco", area: "Networking & OS", tags: ["Cisco", "Fundamentals", "Defense"] },
+      { title: "Come interrogare le intelligenze artificiali: prompt engineering", provider: "Fastweb Digital Academy", area: "Coding & AI", tags: ["Prompt Engineering", "AI Workflows"] }
+    ];
+
+    const skills = [
+      { name: "SIEM & Log Analysis", domain: "Blue Team", level: 82 },
+      { name: "Splunk & IAM / Windows", domain: "Blue Team", level: 76 },
+      { name: "Vulnerability & Remediation", domain: "Blue Team", level: 78 },
+      { name: "Networking & Packet Analysis", domain: "Infrastruttura", level: 75 },
+      { name: "Penetration Testing & Assessment", domain: "Offensive", level: 70 },
+      { name: "Python & Scripting", domain: "Sviluppo", level: 72 },
+      { name: "C Fundamentals", domain: "Sviluppo", level: 65 }
+    ];
+
+    const certsGrid = document.getElementById("certsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const providerFilter = document.getElementById("providerFilter");
+    const areaFilter = document.getElementById("areaFilter");
+    const toggleViewBtn = document.getElementById("toggleViewBtn");
+    const skillMatrix = document.getElementById("skillMatrix");
+    const skillFilter = document.getElementById("skillFilter");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function renderCerts() {
+      const q = searchInput.value.trim().toLowerCase();
+      const prov = providerFilter.value;
+      const area = areaFilter.value;
+
+      const filtered = certs.filter((c) => {
+        const matchProv = prov === "all" || c.provider === prov;
+        const matchArea = area === "all" || c.area === area;
+        const hay = `${c.title} ${c.provider} ${c.area} ${c.tags.join(" ")}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchProv && matchArea && matchQ;
+      });
+
+      certsGrid.innerHTML = filtered.length
+        ? filtered.map((c) => `
+            <article class="card">
+              <div class="muted" style="font-size: 0.82rem;">${c.provider} · ${c.area}</div>
+              <h3>${c.title}</h3>
+              <div class="meta">
+                ${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+            </article>
+          `).join("")
+        : `<div class="card"><p class="muted" style="margin:0;">Nessun attestato corrisponde ai filtri selezionati.</p></div>`;
+    }
+
+    function renderSkills() {
+      const dom = skillFilter.value;
+      const list = skills.filter((s) => dom === "all" || s.domain === dom);
+      skillMatrix.innerHTML = list.map((s) => `
+        <div class="matrix-row">
+          <div><strong>${s.name}</strong> <span class="muted" style="font-size:0.82rem;">(${s.domain})</span></div>
+          <div class="bar"><span style="width:${s.level}%"></span></div>
+          <div class="muted" style="text-align:right; font-size:0.88rem;">${s.level}%</div>
+        </div>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderCerts);
+    providerFilter.addEventListener("change", renderCerts);
+    areaFilter.addEventListener("change", renderCerts);
+    skillFilter.addEventListener("change", renderSkills);
+
+    toggleViewBtn.addEventListener("click", () => {
+      certsGrid.classList.toggle("compact");
+      toggleViewBtn.textContent = certsGrid.classList.contains("compact") ? "Vista griglia" : "Vista compatta";
+    });
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const val = btn.getAttribute("data-copy");
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast(`Copiato: ${val}`);
+        } catch {
+          showToast(`Copia manuale: ${val}`);
+        }
+      });
+    });
+
+    const bioDialog = document.getElementById("bioDialog");
+    document.getElementById("openBioBtn").addEventListener("click", () => bioDialog.showModal());
+    document.getElementById("closeBioBtn").addEventListener("click", () => bioDialog.close());
+
+    renderCerts();
+    renderSkills();
+  </script>
+</body>
+</html>
