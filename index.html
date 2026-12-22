@@ -148,6 +148,46 @@
 
     .kpi-val { font-size: 1.6rem; font-weight: 700; color: var(--accent-2); }
 
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .story-card p {
+      margin: 0 0 12px;
+      color: #e2e8f0;
+    }
+
+    .story-card p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .story-milestones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .milestone {
+      background: var(--surface-2);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .milestone-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -365,6 +405,49 @@
       <div class="card">
         <div class="kpi-val">Napoli / Remoto</div>
         <div class="muted">Anche modalità Ibrida</div>
+      </div>
+    </section>
+
+    <section id="background" aria-label="Background">
+      <h2>Background</h2>
+      <div class="story-card">
+        <p>
+          Sono <strong>Simone Meola</strong>, nato a Napoli il <strong>07/02/2000</strong>. Mi sono avvicinato alla
+          cybersecurity qualche anno fa partendo da un percorso in gran parte autodidatta: ho costruito le prime
+          basi tra corsi Cisco, letture tecniche e prove pratiche, spinto dalla curiosità di capire come funzionano
+          davvero le reti e dove si nascondono gli errori di configurazione.
+        </p>
+        <p>
+          Per dare struttura e continuità a quello studio ho poi intrapreso il percorso in
+          <strong>EPICODE Institute of Technology</strong>, lavorando su networking, Python, penetration testing,
+          SIEM, log analysis, attività SOC, malware analysis, remediation e scripting di supporto. Il valore più
+          grande di questa fase è stato trasformare la teoria in esercitazioni, report e analisi di traffico reali.
+        </p>
+        <p>
+          Non mi presento con formule miracolose: come profilo junior so bene che la difesa efficace nasce dal
+          metodo, dal contesto e dal lavoro di squadra. Il mio obiettivo è inserirmi in un SOC o in un team Blue
+          Team per contribuire fin da subito su triage, analisi log e mitigazione, continuando a crescere sul campo.
+        </p>
+        <div class="story-milestones">
+          <div class="milestone">
+            <div class="milestone-title">1. Base autodidatta</div>
+            <div class="muted" style="font-size: 0.88rem;">
+              Primi fondamenti su reti e sicurezza tramite Cisco e risorse indipendenti.
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-title">2. Formazione strutturata</div>
+            <div class="muted" style="font-size: 0.88rem;">
+              Percorso EPICODE su SIEM, log analysis, offensive basics, remediation e Python.
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-title">3. Approccio operativo</div>
+            <div class="muted" style="font-size: 0.88rem;">
+              Documentazione chiara, lettura dei flussi e focus su supporto concreto al team.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
